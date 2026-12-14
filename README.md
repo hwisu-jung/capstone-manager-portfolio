@@ -9,33 +9,7 @@
 
 팀 원본 `dev` 브랜치에서 **제가 담당한 기능의 요청 흐름**을 정리했습니다.
 
-```mermaid
-flowchart TD
-    WEB["브라우저 · Thymeleaf 화면에서 API 호출"]
-    GANTT["일정 Controller · 등록과 프로젝트별 조회"]
-    MEETING["회의록 Controller · 등록과 목록·상세 조회"]
-    DELIV["산출물 Controller · 등록과 목록 조회"]
-    SEARCH["통합 검색 Controller · 키워드로 5개 도메인 조회"]
-    CHAT["채팅 Controller · 저장한 메시지 브로드캐스트"]
-    SVC["Service · 저장과 조회, D-day 계산"]
-    JPA["Spring Data JPA · 파생 쿼리"]
-    DB[("MySQL")]
-    BROKER[("STOMP 브로커 · /topic/public")]
-
-    WEB -->|"/api/gantt"| GANTT
-    WEB -->|"/api/meetings"| MEETING
-    WEB -->|"/api/deliverables"| DELIV
-    WEB -->|"/api/search"| SEARCH
-    WEB -->|"/api/chat"| CHAT
-    GANTT --> SVC
-    MEETING --> SVC
-    DELIV --> SVC
-    CHAT --> SVC
-    SEARCH --> JPA
-    SVC --> JPA
-    JPA --> DB
-    CHAT -->|"저장한 메시지"| BROKER
-```
+![시스템 아키텍처 구조도](docs/images/architecture.png)
 
 ## 제 역할과 변경 기록
 
