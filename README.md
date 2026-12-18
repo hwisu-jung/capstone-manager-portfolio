@@ -15,15 +15,13 @@
 
 ## 제 역할과 변경 기록
 
-| 담당 | 구현 내용 | 확인 |
-| --- | --- | --- |
-| 일정 등록·조회 | 간트 차트에 표시할 작업을 등록하고 프로젝트의 작업 목록을 조회 | [등록 API](https://github.com/mk8048/Sanhak_CapstoneDesign/commit/f8e274e363e290a39d0cb7881e638ebbecce09d5) · [목록 조회 API](https://github.com/mk8048/Sanhak_CapstoneDesign/commit/e378723b27d2209e9d4a5148fdf1a818fb534c0d) |
-| 남은 일정 표시 | 일정 조회 결과에 마감일까지 남은 일수를 포함 | [D-day 계산 변경](https://github.com/mk8048/Sanhak_CapstoneDesign/commit/e074c066a947c4e45728cca8e6fe6545c108c47a) |
-| 회의록 등록·조회 | 회의록 등록, 전체 목록 조회, 개별 회의록 상세 조회 | [회의록 API](https://github.com/mk8048/Sanhak_CapstoneDesign/commit/27873499210cfcd9d99ef49f099a2bcccfd08cda) |
-| 산출물 등록·조회 | 산출물 등록과 전체 목록 조회. 쓰기와 읽기 조회의 트랜잭션 경계를 분리 | [산출물 API](https://github.com/mk8048/Sanhak_CapstoneDesign/commit/9da353cf13f6b707490aa38c10167a595006a548) |
-| 양식 조회 | 카테고리 값이 있으면 해당 양식만, 없으면 전체 양식을 반환 | [양식 기능](https://github.com/mk8048/Sanhak_CapstoneDesign/commit/6ff40308c3050cc7787fad0bfe6a544c69b31f0b) |
-| 실시간 채팅 | STOMP 엔드포인트와 `/topic` 브로커를 설정하고, 저장한 메시지를 구독자에게 전송 | [WebSocket 설정](https://github.com/mk8048/Sanhak_CapstoneDesign/commit/33168b650a45032c2413263f189e95d7630fbfeb) · [채팅 API](https://github.com/mk8048/Sanhak_CapstoneDesign/commit/3b898f808f0c39b8606be0b60272b9ade39e198e) |
-| 통합 검색 | 키워드 하나로 산출물·프로젝트·메모·회의록·작업 5개 도메인을 조회해 한 응답으로 반환 | [통합 검색 구현](https://github.com/mk8048/Sanhak_CapstoneDesign/commit/aa6583e06c1723a5ab4f7518571d98a7e4a2ddf0) · [엔티티 변경 반영](https://github.com/mk8048/Sanhak_CapstoneDesign/commit/29aa4cc924e191489dd28f0ae80ed385fa6cb7a9) |
+- **일정 등록·조회** — 간트 차트에 표시할 작업을 등록하고 프로젝트의 작업 목록을 조회 ([등록 API](https://github.com/mk8048/Sanhak_CapstoneDesign/commit/f8e274e363e290a39d0cb7881e638ebbecce09d5) · [목록 조회 API](https://github.com/mk8048/Sanhak_CapstoneDesign/commit/e378723b27d2209e9d4a5148fdf1a818fb534c0d))
+- **남은 일정 표시** — 일정 조회 결과에 마감일까지 남은 일수를 포함 ([D-day 계산 변경](https://github.com/mk8048/Sanhak_CapstoneDesign/commit/e074c066a947c4e45728cca8e6fe6545c108c47a))
+- **회의록 등록·조회** — 회의록 등록, 전체 목록 조회, 개별 회의록 상세 조회 ([회의록 API](https://github.com/mk8048/Sanhak_CapstoneDesign/commit/27873499210cfcd9d99ef49f099a2bcccfd08cda))
+- **산출물 등록·조회** — 산출물 등록과 전체 목록 조회. 쓰기와 읽기 조회의 트랜잭션 경계를 분리 ([산출물 API](https://github.com/mk8048/Sanhak_CapstoneDesign/commit/9da353cf13f6b707490aa38c10167a595006a548))
+- **양식 조회** — 카테고리 값이 있으면 해당 양식만, 없으면 전체 양식을 반환 ([양식 기능](https://github.com/mk8048/Sanhak_CapstoneDesign/commit/6ff40308c3050cc7787fad0bfe6a544c69b31f0b))
+- **실시간 채팅** — STOMP 엔드포인트와 `/topic` 브로커를 설정하고, 저장한 메시지를 구독자에게 전송 ([WebSocket 설정](https://github.com/mk8048/Sanhak_CapstoneDesign/commit/33168b650a45032c2413263f189e95d7630fbfeb) · [채팅 API](https://github.com/mk8048/Sanhak_CapstoneDesign/commit/3b898f808f0c39b8606be0b60272b9ade39e198e))
+- **통합 검색** — 키워드 하나로 산출물·프로젝트·메모·회의록·작업 5개 도메인을 조회해 한 응답으로 반환 ([통합 검색 구현](https://github.com/mk8048/Sanhak_CapstoneDesign/commit/aa6583e06c1723a5ab4f7518571d98a7e4a2ddf0) · [엔티티 변경 반영](https://github.com/mk8048/Sanhak_CapstoneDesign/commit/29aa4cc924e191489dd28f0ae80ed385fa6cb7a9))
 
 ## 구현에서 고려한 점
 
