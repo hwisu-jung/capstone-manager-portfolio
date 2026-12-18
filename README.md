@@ -1,6 +1,8 @@
 # 캡스톤 매니저 | 팀 프로젝트 관리 웹 서비스
 
-팀 일정과 회의록, 산출물을 한곳에서 관리하는 팀 프로젝트입니다. 저는 Java와 Spring Boot로 일정·회의록·산출물 API, WebSocket 실시간 채팅, 통합 검색을 맡았습니다.
+팀 일정과 회의록, 산출물을 한곳에서 관리하는 팀 프로젝트입니다.
+
+저는 Java와 Spring Boot로 일정·회의록·산출물 API, WebSocket 실시간 채팅, 통합 검색을 맡았습니다.
 
 **정휘수 · 백엔드 기능 개발 · 2025년 10~11월(기여 기록 기준)**  
 [팀 원본 저장소](https://github.com/mk8048/Sanhak_CapstoneDesign) · [프로필로 돌아가기](https://github.com/hwisu-jung)
@@ -32,7 +34,9 @@
 
 ### 트러블슈팅: 서로 다른 5개 도메인의 통합 검색 응답과 엔티티 변경 충돌
 
-**문제** 산출물·프로젝트·메모·회의록·작업 5개 엔티티는 요약이 `null`인지, 날짜 필드가 있는지가 달라 통합 검색에서 예외와 정렬이 깨질 수 있었고, 팀원이 `Project` 엔티티를 `memberIds`에서 `members`로 바꾸면서 `SearchService`도 컴파일되지 않았습니다. **해결** `truncate()`가 `null`을 먼저 빈 문자열로 바꾸고 날짜 없는 항목은 `nullsLast`로 뒤에 보내 단일 `SearchResultDto` 규격을 맞췄고, `getMembers()`로 바뀐 엔티티를 즉시 반영했습니다. **결과** 빌드와 통합 검색 응답이 다시 안정적으로 동작합니다. ([통합 검색 구현](https://github.com/mk8048/Sanhak_CapstoneDesign/commit/aa6583e06c1723a5ab4f7518571d98a7e4a2ddf0) · [엔티티 변경 반영](https://github.com/mk8048/Sanhak_CapstoneDesign/commit/29aa4cc924e191489dd28f0ae80ed385fa6cb7a9))
+- **문제** — 산출물·프로젝트·메모·회의록·작업 5개 엔티티는 요약이 `null`인지, 날짜 필드가 있는지가 달라 통합 검색에서 예외와 정렬이 깨질 수 있었습니다. 팀원이 `Project` 엔티티를 `memberIds`에서 `members`로 바꾸면서 `SearchService`도 컴파일되지 않았습니다.
+- **해결** — `truncate()`가 `null`을 먼저 빈 문자열로 바꾸고, 날짜 없는 항목은 `nullsLast`로 뒤에 보내 단일 `SearchResultDto` 규격을 맞췄습니다. `getMembers()`로 바뀐 엔티티도 바로 반영했습니다.
+- **결과** — 빌드와 통합 검색 응답이 다시 안정적으로 동작합니다. ([통합 검색 구현](https://github.com/mk8048/Sanhak_CapstoneDesign/commit/aa6583e06c1723a5ab4f7518571d98a7e4a2ddf0) · [엔티티 변경 반영](https://github.com/mk8048/Sanhak_CapstoneDesign/commit/29aa4cc924e191489dd28f0ae80ed385fa6cb7a9))
 
 ## 기술과 소스
 
