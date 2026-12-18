@@ -28,8 +28,11 @@
 - **조회 조건은 Repository의 파생 쿼리로 넘겼습니다.** 프로젝트별 일정은 `findByProjectId`, 카테고리별 양식은 `findByCategory`, 검색은 `findByTitleContainingOrContentContainingOrSummaryContaining`처럼 메서드 이름으로 조건을 선언해 Service에 조회 로직이 쌓이지 않게 했습니다. ([일정 Repository](https://github.com/mk8048/Sanhak_CapstoneDesign/blob/dev/src/main/java/com/example/capstone25_2/ganttTask/GanttTaskRepository.java) · [회의록 Repository](https://github.com/mk8048/Sanhak_CapstoneDesign/blob/dev/src/main/java/com/example/capstone25_2/meeting/MeetingRepository.java))
 - **없는 회의록은 예외로 구분했습니다.** 상세 조회에서 `findById` 결과가 없으면 `orElseThrow`로 예외를 던져, 빈 응답과 조회 실패를 섞지 않았습니다. ([회의록 Service](https://github.com/mk8048/Sanhak_CapstoneDesign/blob/dev/src/main/java/com/example/capstone25_2/meeting/MeetingService.java))
 - **읽기 조회에 `@Transactional(readOnly = true)`를 붙여 쓰기와 분리했습니다.** ([산출물 Service](https://github.com/mk8048/Sanhak_CapstoneDesign/blob/dev/src/main/java/com/example/capstone25_2/deliverable/DeliverableService.java))
-- **통합 검색은 도메인마다 다른 응답을 하나로 맞췄습니다.** 요약 문자열을 100자로 자를 때 null을 먼저 처리하고, 결과는 날짜 내림차순으로 정렬하되 날짜가 없는 작업은 뒤로 보냈습니다. ([통합 검색 Service](https://github.com/mk8048/Sanhak_CapstoneDesign/blob/dev/src/main/java/com/example/capstone25_2/search/SearchService.java))
 - **채팅은 저장과 전송을 나눴습니다.** 메시지를 먼저 DB에 저장하고, 저장된 메시지를 그대로 `/topic/public` 구독자에게 전송해 화면과 저장 내용이 어긋나지 않게 했습니다. ([채팅 Controller](https://github.com/mk8048/Sanhak_CapstoneDesign/blob/dev/src/main/java/com/example/capstone25_2/chat/ChatController.java))
+
+### 트러블슈팅: 서로 다른 5개 도메인의 통합 검색 응답과 엔티티 변경 충돌
+
+**문제** 산출물·프로젝트·메모·회의록·작업 5개 엔티티는 요약이 `null`인지, 날짜 필드가 있는지가 달라 통합 검색에서 예외와 정렬이 깨질 수 있었고, 팀원이 `Project` 엔티티를 `memberIds`에서 `members`로 바꾸면서 `SearchService`도 컴파일되지 않았습니다. **해결** `truncate()`가 `null`을 먼저 빈 문자열로 바꾸고 날짜 없는 항목은 `nullsLast`로 뒤에 보내 단일 `SearchResultDto` 규격을 맞췄고, `getMembers()`로 바뀐 엔티티를 즉시 반영했습니다. **결과** 빌드와 통합 검색 응답이 다시 안정적으로 동작합니다. ([통합 검색 구현](https://github.com/mk8048/Sanhak_CapstoneDesign/commit/aa6583e06c1723a5ab4f7518571d98a7e4a2ddf0) · [엔티티 변경 반영](https://github.com/mk8048/Sanhak_CapstoneDesign/commit/29aa4cc924e191489dd28f0ae80ed385fa6cb7a9))
 
 ## 기술과 소스
 
